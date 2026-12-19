@@ -22,8 +22,8 @@ Prima di procedere, assicurarsi di avere installato i seguenti strumenti:
 ### 1. Clonazione della repository
 
 ```bash
-git clone https://github.com/<USERNAME>/<REPOSITORY>.git
-cd <REPOSITORY>
+git clone https://github.com/Elia320-neo/homelab.git
+cd homelab
 ```
 
 ### 2. Preparazione dello script di avvio
