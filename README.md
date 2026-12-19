@@ -26,7 +26,34 @@ git clone https://github.com/Elia320-neo/homelab.git
 cd homelab
 ```
 
-### 2. Preparazione dello script di avvio
+
+### 2. Configurazione dei segreti
+
+Il file `.env` non è incluso nella repository (è nel `.gitignore`), quindi va creato a mano. Per il servizio DuckDNS:
+
+```
+cd infrastruttura/duckdns
+nano .env
+```
+
+Aggiungere la riga con il proprio token, che si trova nella dashboard di [duckdns.org](https://www.duckdns.org/):
+
+```
+DUCKDNS_TOKEN=inserisci_qui_il_tuo_token
+```
+
+Infine, limitare i permessi di lettura del file:
+
+```
+chmod 600 .env
+```
+
+> ⚠️ Non committare mai il file `.env`: contiene credenziali personali.
+
+
+
+
+### 3. Preparazione dello script di avvio
 
 ```bash
 chmod +x launch.sh
