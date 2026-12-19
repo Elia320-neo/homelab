@@ -1,0 +1,25 @@
+services:
+  dashy:
+    image: lissy93/dashy:latest
+    container_name: dashy
+    restart: unless-stopped
+    ports:
+      - "4000:8080"
+    volumes:
+      - ./conf.yml:/app/user-data/conf.yml
+    environment:
+      - NODE_ENV=production
+    dns:
+      - 172.21.0.2  # IP interno del container AdGuard Home
+      - 1.1.1.1     # DNS di backup
+    networks:
+      - default
+      - adguard_net # Collega Dashy alla rete di AdGuard
+      - proxy
+
+networks:
+  adguard_net:
+    external: true
+    name: adguard_default
+  proxy:
+    external: true

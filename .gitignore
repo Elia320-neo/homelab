@@ -1,0 +1,31 @@
+# Segreti
+.env
+*.key
+*.pem
+acme.json
+
+# Dati runtime
+data/
+work/
+letsencrypt/
+*.db
+*.sqlite
+*.bak
+
+# Servizi non pubblicati
+infrastruttura/caddy/
+infrastruttura/nginx-ssl/
+
+# wg-easy: pubblico solo il compose
+infrastruttura/wg-easy/*
+!infrastruttura/wg-easy/docker-compose.yml
+
+# AdGuard: la conf contiene hash della password e host interni
+infrastruttura/adguard/conf/
+
+# Dashy: conf.yml contiene riferimenti al dominio personale
+infrastruttura/dashy/conf.yml
+
+# DuckDNS: pubblico solo il compose, il token va in .env
+infrastruttura/duckdns/*
+!infrastruttura/duckdns/docker-compose.yml
